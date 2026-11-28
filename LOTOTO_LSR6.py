@@ -3390,5 +3390,127 @@ div[data-baseweb="input"] button {
 
 
 
+# ============================================================
+# FINAL UI OVERRIDE — START LOTOTO FORM SURFACES
+# This block is intentionally last: it overrides earlier theme rules.
+# ============================================================
+st.markdown("""
+<style>
+/* Main content area: white text-entry fields */
+[data-testid="stAppViewContainer"] [data-testid="stTextInput"] [data-baseweb="input"],
+[data-testid="stAppViewContainer"] [data-testid="stTextArea"] textarea,
+[data-testid="stAppViewContainer"] [data-testid="stNumberInput"] [data-baseweb="input"],
+[data-testid="stAppViewContainer"] [data-testid="stDateInput"] [data-baseweb="input"],
+[data-testid="stAppViewContainer"] [data-testid="stTimeInput"] [data-baseweb="input"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #C8D7DE !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+[data-testid="stAppViewContainer"] [data-testid="stTextInput"] input,
+[data-testid="stAppViewContainer"] [data-testid="stTextArea"] textarea,
+[data-testid="stAppViewContainer"] [data-testid="stNumberInput"] input,
+[data-testid="stAppViewContainer"] [data-testid="stDateInput"] input,
+[data-testid="stAppViewContainer"] [data-testid="stTimeInput"] input {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    caret-color: #087C75 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
 
+/* Main page selectbox/multiselect: white closed control and dark value */
+[data-testid="stAppViewContainer"] [data-testid="stMain"] [data-testid="stSelectbox"] [data-baseweb="select"],
+[data-testid="stAppViewContainer"] [data-testid="stMain"] [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stAppViewContainer"] [data-testid="stMain"] [data-testid="stMultiSelect"] [data-baseweb="select"],
+[data-testid="stAppViewContainer"] [data-testid="stMain"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
+[data-testid="stAppViewContainer"] [data-testid="stMain"] [data-testid="stSelectbox"] [role="combobox"],
+[data-testid="stAppViewContainer"] [data-testid="stMain"] [data-testid="stMultiSelect"] [role="combobox"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #C8D7DE !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+}
+[data-testid="stAppViewContainer"] [data-testid="stMain"] [data-testid="stSelectbox"] [role="combobox"] *,
+[data-testid="stAppViewContainer"] [data-testid="stMain"] [data-testid="stMultiSelect"] [role="combobox"] * {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    opacity: 1 !important;
+}
+
+/* Streamlit file uploader: target the actual dropzone node and all wrappers */
+[data-testid="stAppViewContainer"] [data-testid="stFileUploader"],
+[data-testid="stAppViewContainer"] [data-testid="stFileUploader"] > div,
+[data-testid="stAppViewContainer"] [data-testid="stFileUploader"] section,
+[data-testid="stAppViewContainer"] [data-testid="stFileUploaderDropzone"],
+[data-testid="stAppViewContainer"] [data-testid="stFileUploaderDropzone"] > div,
+[data-testid="stAppViewContainer"] [data-testid="stFileUploaderDropzone"] section {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #C8D7DE !important;
+    border-radius: 10px !important;
+    color: #334155 !important;
+    box-shadow: none !important;
+}
+[data-testid="stAppViewContainer"] [data-testid="stFileUploader"] *,
+[data-testid="stAppViewContainer"] [data-testid="stFileUploader"] p,
+[data-testid="stAppViewContainer"] [data-testid="stFileUploader"] span,
+[data-testid="stAppViewContainer"] [data-testid="stFileUploader"] small {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+    opacity: 1 !important;
+}
+[data-testid="stAppViewContainer"] [data-testid="stFileUploader"] button {
+    background: #EAF3F5 !important;
+    background-color: #EAF3F5 !important;
+    color: #183247 !important;
+    -webkit-text-fill-color: #183247 !important;
+    border: 1px solid #C8D7DE !important;
+}
+
+/* Open dropdown popup used by main-page selects */
+body [data-baseweb="popover"] [role="option"],
+body [data-baseweb="popover"] [role="option"] *,
+body [data-baseweb="menu"] [role="option"],
+body [data-baseweb="menu"] [role="option"] * {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    opacity: 1 !important;
+}
+body [data-baseweb="popover"] [role="option"]:hover,
+body [data-baseweb="popover"] [role="option"][aria-selected="true"],
+body [data-baseweb="menu"] [role="option"]:hover,
+body [data-baseweb="menu"] [role="option"][aria-selected="true"] {
+    background: #EAF3F5 !important;
+    background-color: #EAF3F5 !important;
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+}
+
+/* Explicitly preserve the dark Workspace Menu dropdown in the sidebar */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"],
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [role="combobox"] {
+    background: #2D2A27 !important;
+    background-color: #2D2A27 !important;
+    border-color: #514C46 !important;
+}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [role="combobox"],
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [role="combobox"] *,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] svg {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    opacity: 1 !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
