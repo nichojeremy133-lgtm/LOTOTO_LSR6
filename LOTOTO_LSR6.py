@@ -487,6 +487,105 @@ body [role="listbox"] [role="option"][aria-selected="true"] {
     -webkit-text-fill-color: #183247 !important;
 }
 
+/* ==========================================================
+   START LOTOTO — CHECKBOXES AND CHOICE OPTIONS
+   White controls, dark readable labels, teal checked state.
+   Scope: main content only; keep login switch and sidebar intact.
+   ========================================================== */
+
+/* Checkbox labels and their text */
+.stApp [data-testid="stMain"] [data-testid="stCheckbox"] label,
+.stApp [data-testid="stMain"] [data-testid="stCheckbox"] label *,
+.stApp [data-testid="stMain"] [data-testid="stCheckbox"] p,
+.stApp [data-testid="stMain"] [data-testid="stCheckbox"] span {
+    color: #183247 !important;
+    -webkit-text-fill-color: #183247 !important;
+    opacity: 1 !important;
+}
+
+/* Unchecked checkbox square */
+.stApp [data-testid="stMain"] [data-testid="stCheckbox"] label > div:first-child,
+.stApp [data-testid="stMain"] [data-testid="stCheckbox"] label > div:first-child > div {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border: 2px solid #78909C !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+}
+
+/* Checked checkbox square and check mark */
+.stApp [data-testid="stMain"] [data-testid="stCheckbox"] label:has(input:checked) > div:first-child,
+.stApp [data-testid="stMain"] [data-testid="stCheckbox"] label:has(input:checked) > div:first-child > div {
+    background: #168B83 !important;
+    background-color: #168B83 !important;
+    border-color: #168B83 !important;
+}
+.stApp [data-testid="stMain"] [data-testid="stCheckbox"] label:has(input:checked) svg,
+.stApp [data-testid="stMain"] [data-testid="stCheckbox"] label:has(input:checked) svg path {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+/* Radio-choice options on the main page (not the Sign In/Create Account switch) */
+.stApp [data-testid="stMain"] [data-testid="stRadio"] > div[role="radiogroup"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #C8D7DE !important;
+    border-radius: 11px !important;
+    padding: 10px 12px !important;
+}
+.stApp [data-testid="stMain"] [data-testid="stRadio"] label,
+.stApp [data-testid="stMain"] [data-testid="stRadio"] label *,
+.stApp [data-testid="stMain"] [data-testid="stRadio"] p,
+.stApp [data-testid="stMain"] [data-testid="stRadio"] span {
+    color: #183247 !important;
+    -webkit-text-fill-color: #183247 !important;
+    opacity: 1 !important;
+}
+.stApp [data-testid="stMain"] [data-testid="stRadio"] label > div:first-child {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border-color: #78909C !important;
+}
+.stApp [data-testid="stMain"] [data-testid="stRadio"] label:has(input:checked) > div:first-child {
+    background: #168B83 !important;
+    background-color: #168B83 !important;
+    border-color: #168B83 !important;
+}
+
+/* Dropdown option rows and nested text */
+body [data-baseweb="popover"] li,
+body [data-baseweb="popover"] li *,
+body [data-baseweb="popover"] [role="option"],
+body [data-baseweb="popover"] [role="option"] *,
+body [data-baseweb="menu"] li,
+body [data-baseweb="menu"] li *,
+body [data-baseweb="menu"] [role="option"],
+body [data-baseweb="menu"] [role="option"] *,
+body [role="listbox"] [role="option"],
+body [role="listbox"] [role="option"] * {
+    background-color: #FFFFFF !important;
+    color: #183247 !important;
+    -webkit-text-fill-color: #183247 !important;
+    opacity: 1 !important;
+}
+body [data-baseweb="popover"] li:hover,
+body [data-baseweb="popover"] [role="option"]:hover,
+body [data-baseweb="menu"] li:hover,
+body [data-baseweb="menu"] [role="option"]:hover,
+body [role="listbox"] [role="option"]:hover {
+    background-color: #EAF3F5 !important;
+    color: #183247 !important;
+    -webkit-text-fill-color: #183247 !important;
+}
+
+/* Native checkbox/radio fallback for Streamlit versions using inputs */
+.stApp [data-testid="stMain"] input[type="checkbox"],
+.stApp [data-testid="stMain"] input[type="radio"] {
+    accent-color: #168B83 !important;
+}
+
 /* Consistent teal focus ring */
 .stApp [data-testid="stMain"] [data-testid="stTextInput"] [data-baseweb="input"]:focus-within,
 .stApp [data-testid="stMain"] [data-testid="stNumberInput"] [data-baseweb="input"]:focus-within,
