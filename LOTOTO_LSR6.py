@@ -1903,11 +1903,19 @@ if saved_menu not in menu_options:
 if st.session_state.get("workspace_menu") not in menu_options:
     st.session_state["workspace_menu"] = saved_menu
 
+def leave_detail_when_menu_changes():
+    """Leave LOTOTO Detail when the user chooses another workspace page."""
+    # Keep the authentication token and selected menu; remove only detail routing.
+    for parameter in ("page", "id"):
+        if parameter in st.query_params:
+            del st.query_params[parameter]
+
 menu = st.sidebar.selectbox(
     "Pilih halaman",
     menu_options,
     index=menu_options.index(st.session_state["workspace_menu"]),
-    key="workspace_menu"
+    key="workspace_menu",
+    on_change=leave_detail_when_menu_changes
 )
 if st.query_params.get("menu") != menu:
     st.query_params["menu"] = menu
@@ -1923,7 +1931,7 @@ def render_open_detail_buttons(dataframe, key_prefix="detail"):
         cols = st.columns([0.55, 1.0, 1.0, 1.0, 1.0])
         record_id = int(row["id"])
         if cols[0].button("Open", key=f"{key_prefix}_{record_id}_{idx}"):
-            st.session_state["detail_return_menu"] = st.session_state.get("Menu", "Active LOTOTO")
+            st.session_state["detail_return_menu"] = st.session_state.get("workspace_menu", "Active LOTOTO")
             st.query_params["page"] = "detail"
             st.query_params["id"] = str(record_id)
             st.rerun()
@@ -1969,7 +1977,11 @@ if detail_page == "detail" and detail_id:
             )
 
             if st.button("← Kembali"):
-                st.query_params.clear()
+                # Return to the previously selected workspace page without
+                # clearing the login token or saved menu selection.
+                for parameter in ("page", "id"):
+                    if parameter in st.query_params:
+                        del st.query_params[parameter]
                 st.rerun()
 
             st.divider()
